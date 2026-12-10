@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ebdcc4">
+  <title>Даниэль с игрушкой — Даниэль. Его путь</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Nunito, ui-rounded, "Avenir Next", system-ui, sans-serif;
+      background: #ebdcc4;
+      color: #254337;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      padding: 1rem;
+      display: grid;
+      place-items: center;
+    }
+
+    main {
+      width: min(100%, 28rem);
+      width: min(100%, 28rem, max(10rem, 56.25svh - 3.2rem));
+    }
+
+    h1 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .6rem;
+      margin: 0 0 .75rem;
+      font-size: 1rem;
+      font-weight: 650;
+      line-height: 1.3;
+    }
+
+    h1 span {
+      color: #506849;
+      font-weight: 500;
+    }
+
+    h1 span::before {
+      display: inline-block;
+      width: 1.1rem;
+      height: 1px;
+      margin: 0 .6rem .25em 0;
+      background: currentColor;
+      content: "";
+    }
+
+    .player {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      overflow: hidden;
+      border-radius: 1.125rem;
+      background: #254337;
+    }
+
+    video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    video:fullscreen {
+      background: #000;
+    }
+
+    .play {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: end center;
+      width: 100%;
+      padding: 1.25rem .5rem;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .play[hidden] {
+      display: none;
+    }
+
+    .play:focus-visible {
+      outline: 3px solid #fff9ee;
+      outline-offset: -6px;
+      border-radius: inherit;
+    }
+
+    .play-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .6rem;
+      min-height: 3rem;
+      padding: .5rem .95rem;
+      border-radius: 999px;
+      background: #fff9ee;
+      font-size: .95rem;
+      font-weight: 650;
+    }
+
+    .play:hover .play-label,
+    .play:focus-visible .play-label {
+      background: #d4ddc9;
+    }
+
+    .play-icon {
+      width: 0;
+      height: 0;
+      border-block: .34rem solid transparent;
+      border-inline-start: .55rem solid currentColor;
+    }
+
+    #message {
+      margin: .75rem 0 0;
+      text-align: center;
+      font-size: .875rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Даниэль <span>Его путь</span></h1>
+    <div class="player">
+      <video id="video" aria-label="Даниэль с игрушкой" controls playsinline
+             preload="metadata" poster="Content/spread-03-right.jpg"
+             src="Content/spread-03-right.mp4">
+        <a href="Content/spread-03-right.mp4">Открыть видео</a>
+      </video>
+      <button class="play" id="play" type="button" aria-controls="video" hidden>
+        <span class="play-label"><i class="play-icon" aria-hidden="true"></i>Смотреть видео</span>
+      </button>
+    </div>
+    <p id="message" role="status" hidden></p>
+  </main>
+  <script>
+    const video = document.querySelector('#video');
+    const playButton = document.querySelector('#play');
+    const message = document.querySelector('#message');
+    const fullscreenAvailable = document.fullscreenEnabled &&
+      typeof video.requestFullscreen === 'function';
+    const nativeFullscreen = !fullscreenAvailable &&
+      typeof video.webkitEnterFullscreen === 'function';
+
+    if (nativeFullscreen) {
+      // On iPhone, starting a non-inline video opens the native player.
+      video.playsInline = false;
+    }
+
+    video.controls = false;
+    playButton.hidden = false;
+
+    function showPlaybackError() {
+      playButton.hidden = false;
+      message.textContent = 'Видео не загрузилось. Попробуйте ещё раз.';
+      message.hidden = false;
+    }
+
+    video.addEventListener('playing', () => {
+      video.controls = true;
+      playButton.hidden = true;
+      message.hidden = true;
+    });
+
+    video.addEventListener('error', showPlaybackError);
+
+    playButton.addEventListener('click', () => {
+      message.hidden = true;
+      if (video.error) {
+        video.load();
+      }
+
+      video.muted = false;
+      video.play().catch(showPlaybackError);
+
+      // Both calls must originate from the tap. If fullscreen is refused,
+      // the same video keeps playing inline with its native controls.
+      if (fullscreenAvailable) {
+        video.requestFullscreen().catch(() => {});
+      }
+    });
+  </script>
+</body>
+</html>
