@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ebdcc4">
+  <title>Первый год Даниэля — Даниэль. Его путь</title>
+  <link rel="stylesheet" href="player.css">
+</head>
+<body>
+  <main class="video-collection">
+    <h1>Даниэль <span>Его путь</span></h1>
+    <p class="episode-details">Первый год Даниэля · 2020–2021</p>
+    <div class="player" style="--video-ratio: 16 / 9">
+      <video id="first-year" aria-label="Первый год Даниэля" controls playsinline
+             preload="metadata" poster="Content/spread-07-right.jpg"
+             src="Content/spread-07-right.mp4">
+        <a href="Content/spread-07-right.mp4">Открыть видео</a>
+      </video>
+      <button class="play" type="button" aria-controls="first-year" hidden>
+        <span class="play-label"><i class="play-icon" aria-hidden="true"></i>Смотреть видео</span>
+      </button>
+    </div>
+    <p class="playback-message" role="status" hidden></p>
+  </main>
+  <script src="player.js"></script>
+</body>
+</html>

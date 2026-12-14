@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ebdcc4">
+  <title>Даниэль, 26 марта 2021 года — Даниэль. Его путь</title>
+  <link rel="stylesheet" href="player.css">
+</head>
+<body>
+  <main class="with-details">
+    <h1>Даниэль <span>Его путь</span></h1>
+    <p class="episode-details">
+      <time datetime="2021-03-26">Пятница, 26 марта 2021 года</time>
+      <span>Около 4 месяцев и 2 недель</span>
+    </p>
+    <div class="player" style="--video-ratio: 464 / 848">
+      <video id="video" aria-label="Даниэль, 26 марта 2021 года" controls playsinline
+             preload="metadata" poster="Content/spread-04-left.jpg"
+             src="Content/spread-04-left.mp4">
+        <a href="Content/spread-04-left.mp4">Открыть видео</a>
+      </video>
+      <button class="play" type="button" aria-controls="video" hidden>
+        <span class="play-label"><i class="play-icon" aria-hidden="true"></i>Смотреть видео</span>
+      </button>
+    </div>
+    <p class="playback-message" role="status" hidden></p>
+  </main>
+  <script src="player.js"></script>
+</body>
+</html>

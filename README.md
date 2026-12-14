@@ -5,8 +5,13 @@
 ```text
 book-video/
 ├── index.html
+├── player.css
+├── player.js
+├── spread-04-left.html
 ├── spread-03-right.html
 └── Content/
+    ├── spread-04-left.jpg
+    ├── spread-04-left.mp4
     ├── spread-03-right.jpg
     └── spread-03-right.mp4
 ```
