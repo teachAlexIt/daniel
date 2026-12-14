@@ -164,6 +164,16 @@ video:fullscreen {
   --video-ratio: 9 / 16;
 }
 
+.video-list--portraits .video-list__wide {
+  grid-column: 1 / -1;
+  width: min(100%, 44rem);
+  justify-self: center;
+}
+
+.video-list--portraits .video-list__wide .player {
+  --video-ratio: 16 / 9;
+}
+
 .video-list h2 {
   margin: 0 0 .65rem;
   font-size: 1.125rem;

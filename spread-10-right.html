@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ebdcc4">
+  <title>Семейные видео — Даниэль. Его путь</title>
+  <link rel="stylesheet" href="player.css">
+</head>
+<body>
+  <main class="video-collection">
+    <h1>Даниэль <span>Его путь</span></h1>
+    <div class="video-list video-list--portraits">
+      <article>
+        <h2 id="with-brother-title">Даниэль держит братика</h2>
+        <div class="player">
+          <video id="with-brother" aria-labelledby="with-brother-title" controls playsinline
+                 preload="metadata" poster="Content/spread-10-right-with-brother.jpg"
+                 src="Content/spread-10-right-with-brother.mp4">
+            <a href="Content/spread-10-right-with-brother.mp4">Открыть видео</a>
+          </video>
+          <button class="play" type="button" aria-controls="with-brother"
+                  aria-label="Смотреть видео «Даниэль держит братика»" hidden>
+            <span class="play-label"><i class="play-icon" aria-hidden="true"></i>Смотреть видео</span>
+          </button>
+        </div>
+        <p class="playback-message" role="status" hidden></p>
+      </article>
+      <article>
+        <h2 id="near-brother-title">Рядом с братиком</h2>
+        <div class="player">
+          <video id="near-brother" aria-labelledby="near-brother-title" controls playsinline
+                 preload="metadata" poster="Content/spread-10-right-near-brother.jpg"
+                 src="Content/spread-10-right-near-brother.mp4">
+            <a href="Content/spread-10-right-near-brother.mp4">Открыть видео</a>
+          </video>
+          <button class="play" type="button" aria-controls="near-brother"
+                  aria-label="Смотреть видео «Рядом с братиком»" hidden>
+            <span class="play-label"><i class="play-icon" aria-hidden="true"></i>Смотреть видео</span>
+          </button>
+        </div>
+        <p class="playback-message" role="status" hidden></p>
+      </article>
+      <article>
+        <h2 id="piano-title">За игрушечным пианино</h2>
+        <div class="player">
+          <video id="piano" aria-labelledby="piano-title" controls playsinline
+                 preload="metadata" poster="Content/spread-10-right-piano.jpg"
+                 src="Content/spread-10-right-piano.mp4">
+            <a href="Content/spread-10-right-piano.mp4">Открыть видео</a>
+          </video>
+          <button class="play" type="button" aria-controls="piano"
+                  aria-label="Смотреть видео «За игрушечным пианино»" hidden>
+            <span class="play-label"><i class="play-icon" aria-hidden="true"></i>Смотреть видео</span>
+          </button>
+        </div>
+        <p class="playback-message" role="status" hidden></p>
+      </article>
+      <article class="video-list__wide">
+        <h2 id="kiss-title">Поцелуй для братика</h2>
+        <div class="player">
+          <video id="kiss" aria-labelledby="kiss-title" controls playsinline
+                 preload="metadata" poster="Content/spread-10-right-kiss.jpg"
+                 src="Content/spread-10-right-kiss.mp4">
+            <a href="Content/spread-10-right-kiss.mp4">Открыть видео</a>
+          </video>
+          <button class="play" type="button" aria-controls="kiss"
+                  aria-label="Смотреть видео «Поцелуй для братика»" hidden>
+            <span class="play-label"><i class="play-icon" aria-hidden="true"></i>Смотреть видео</span>
+          </button>
+        </div>
+        <p class="playback-message" role="status" hidden></p>
+      </article>
+    </div>
+  </main>
+  <script src="player.js"></script>
+</body>
+</html>
